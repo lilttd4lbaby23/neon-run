@@ -22,6 +22,32 @@ public sealed class ArcadeCarController : MonoBehaviour
     private bool handbrake;
     private bool boostHeld;
 
+    public void SetUpgradeLevels(int engineLevel, int handlingLevel, int boostLevel)
+    {
+        engineLevel = Mathf.Clamp(engineLevel, 0, 3);
+        handlingLevel = Mathf.Clamp(handlingLevel, 0, 3);
+        boostLevel = Mathf.Clamp(boostLevel, 0, 3);
+
+        acceleration = 30f * (1f + engineLevel * 0.12f);
+        maximumForwardSpeed = 46f * (1f + engineLevel * 0.055f);
+        steeringRate = 105f * (1f + handlingLevel * 0.08f);
+        lateralGrip = 6f * (1f + handlingLevel * 0.12f);
+        boostCapacity = 5f + boostLevel * 1.25f;
+        boostMultiplier = 1.65f + boostLevel * 0.08f;
+        boost = boostCapacity;
+    }
+
+    public void ResetForRace(Vector3 position, Quaternion rotation)
+    {
+        body.position = position;
+        body.rotation = rotation;
+        body.velocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+        boost = boostCapacity;
+        steering = 0f;
+        throttle = 0f;
+    }
+
     public float SpeedKph => body == null ? 0f : body.velocity.magnitude * 3.6f;
     public float BoostNormalized => boostCapacity <= 0f ? 0f : boost / boostCapacity;
 
@@ -101,10 +127,16 @@ public sealed class ArcadeCarController : MonoBehaviour
         float grip = handbrake ? handbrakeGrip : lateralGrip;
         body.AddForce(-lateralVelocity * grip, ForceMode.Acceleration);
 
+        Vector3 horizontalVelocity = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
+        if (horizontalVelocity.sqrMagnitude > 0.01f)
+        {
+            body.AddForce(-horizontalVelocity.normalized * 0.35f, ForceMode.Acceleration);
+        }
+
         if (forwardSpeed > 0f)
         {
             body.AddForce(
-                -transform.up * (forwardSpeed * forwardSpeed * 0.025f),
+                -transform.forward * (forwardSpeed * Mathf.Abs(forwardSpeed) * 0.001f),
                 ForceMode.Acceleration);
         }
     }

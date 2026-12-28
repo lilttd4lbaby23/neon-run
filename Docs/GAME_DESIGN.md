@@ -47,10 +47,27 @@ placeholder car.
 4. **Release readiness:** performance and compatibility passes on real Android
    TV devices, accessibility, save migration, QA, and store requirements.
 
-The repository currently implements only the foundation milestone. A
-production-quality game and realistic final art require authored assets,
-iteration, and testing on target hardware; the primitive prototype is not a
+The repository now implements a playable vertical-slice prototype: one
+generated course, an AI rival, three one-to-three-lap events, event unlocks,
+credit rewards, local best times, car paint and three upgrade tracks. The
+prototype still uses primitive placeholder visuals and immediate-mode UI.
+Production-quality content, realistic final art, broader event variety, and
+testing on target hardware remain future work; the prototype is not a
 substitute for those steps.
+
+## Prototype rules
+
+- Finish an event to record its best time, earn its credit reward, and count
+  toward unlocking later events. Beat the event target to earn a 50% bonus.
+- The event board contains one, two, and three-lap versions of the loop. Each
+  uses a rival with a higher target pace; the AI is a waypoint-following
+  placeholder, not a production racing opponent.
+- The garage saves paint and engine, handling, and boost upgrades locally with
+  Unity PlayerPrefs. Upgrade levels are capped at three.
+- Upgrade prices begin at 250 credits and rise by 250 credits per level.
+- Race progress requires checkpoints in order on every lap. A completed run
+  can be restarted, and pausing preserves the current race state.
+- These rules and times are prototype tuning values, not final balance.
 
 ## Android TV constraints
 

@@ -6,10 +6,11 @@ street-racing genre, while using its own setting, cars, characters, and events.
 
 ## Current status
 
-The repository is at the foundation stage. It contains the initial game brief,
-a generated driving/race-course prototype, title/settings/pause flow, and
+The repository contains a playable vertical-slice prototype: a generated
+course, arcade driving, a moving rival, three multi-lap events, controller-first
+menus, a garage with persistent upgrades and paint, local career progress, and
 Android TV setup/build commands. All in-game visuals remain primitive
-placeholders; this is not the finished game.
+placeholders; this is not a finished commercial game.
 
 ## Open and play the prototype
 
@@ -18,10 +19,12 @@ placeholders; this is not the finished game.
 2. Open this repository as a Unity project.
 3. Choose **Neon Run → Setup Android TV Project**. This creates the prototype
    scene, adds it to Build Settings, and applies the Android TV player defaults.
-4. Press Play. Navigate the title/settings menus with a D-pad or arrow keys;
-   confirm with A/Enter and use Back/Escape to pause. In the race, use WASD or
-   arrow keys to steer and accelerate, Space or a gamepad shoulder button to
-   slide, and Left Shift or a gamepad face button to boost.
+4. Press Play. Navigate the title, event board, garage, and settings with a
+   D-pad or arrow keys; confirm with A/Enter and use Back/Escape to pause.
+   Complete events to unlock longer routes and earn credits for handling,
+   engine, boost, and paint upgrades. In races, use WASD or arrow keys to steer
+   and accelerate, Space or a gamepad shoulder button to slide, and Left Shift
+   or a gamepad face button to boost.
 5. To build, choose **Neon Run → Build Android TV APK** for sideloading or
    **Build Android TV App Bundle** for a Play Console candidate. Unity Android
    Build Support and a configured SDK/NDK/JDK are required. Configure a

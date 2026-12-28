@@ -47,6 +47,7 @@ public sealed class PrototypeBootstrap : MonoBehaviour
         raceObject.transform.SetParent(prototype.transform);
         PrototypeRaceManager raceManager =
             raceObject.AddComponent<PrototypeRaceManager>();
+        PrototypeCareer career = raceObject.AddComponent<PrototypeCareer>();
 
         GameObject car = new GameObject("Player Car (placeholder)");
         car.transform.SetParent(prototype.transform);
@@ -57,12 +58,40 @@ public sealed class PrototypeBootstrap : MonoBehaviour
         body.mass = 1250f;
         body.collisionDetectionMode = CollisionDetectionMode.Continuous;
         ArcadeCarController controller = car.AddComponent<ArcadeCarController>();
-        CreateVisualPart(
+        Renderer paintRenderer = CreateVisualPart(
             car.transform,
             Vector3.zero,
             new Vector3(1.9f, 0.8f, 4.1f),
             carPaint);
+        paintRenderer.sharedMaterial.color = career.CurrentPaint;
         AddCarDetails(car.transform, carPaint, asphalt, accent);
+
+        GameObject rivalObject = new GameObject("Rival Car (placeholder)");
+        rivalObject.transform.SetParent(prototype.transform);
+        Vector3 rivalStart = new Vector3(-70f, 0.38f, -23f);
+        rivalObject.transform.position = rivalStart;
+        Material rivalPaint = CreateMaterial(new Color(0.94f, 0.18f, 0.22f));
+        CreateVisualPart(
+            rivalObject.transform,
+            Vector3.zero,
+            new Vector3(1.9f, 0.8f, 4.1f),
+            rivalPaint);
+        AddCarDetails(rivalObject.transform, rivalPaint, asphalt, accent);
+        PrototypeRival rival = rivalObject.AddComponent<PrototypeRival>();
+        rival.Initialize(
+            rivalStart,
+            new[]
+            {
+                new Vector3(-70f, 0.38f, 66f),
+                new Vector3(-66f, 0.38f, 70f),
+                new Vector3(66f, 0.38f, 70f),
+                new Vector3(70f, 0.38f, 66f),
+                new Vector3(70f, 0.38f, -66f),
+                new Vector3(66f, 0.38f, -70f),
+                new Vector3(-66f, 0.38f, -70f),
+                new Vector3(-70f, 0.38f, -66f),
+                new Vector3(-70f, 0.38f, 66f)
+            });
 
         AddCheckpoint(
             "Checkpoint 1",
@@ -104,9 +133,13 @@ public sealed class PrototypeBootstrap : MonoBehaviour
             raceManager,
             prototype.transform,
             carPaint);
-        raceManager.Initialize(controller, 5);
+        controller.SetUpgradeLevels(
+            career.EngineLevel,
+            career.HandlingLevel,
+            career.BoostLevel);
+        raceManager.Initialize(controller, 5, career, rival);
         PrototypeMenu menu = raceObject.AddComponent<PrototypeMenu>();
-        menu.Initialize(raceManager);
+        menu.Initialize(raceManager, career, controller, paintRenderer);
 
         SetupCamera(car.transform);
         SetupLighting();
@@ -203,7 +236,7 @@ public sealed class PrototypeBootstrap : MonoBehaviour
             new Vector3(1.4f, 0.14f, 0.12f), highlightMaterial);
     }
 
-    private static void CreateVisualPart(
+    private static Renderer CreateVisualPart(
         Transform parent,
         Vector3 localPosition,
         Vector3 localScale,
@@ -213,8 +246,10 @@ public sealed class PrototypeBootstrap : MonoBehaviour
         part.transform.SetParent(parent, false);
         part.transform.localPosition = localPosition;
         part.transform.localScale = localScale;
-        part.GetComponent<Renderer>().sharedMaterial = material;
+        Renderer renderer = part.GetComponent<Renderer>();
+        renderer.sharedMaterial = material;
         part.GetComponent<Collider>().enabled = false;
+        return renderer;
     }
 
     private static GameObject CreateBox(
