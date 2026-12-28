@@ -105,6 +105,8 @@ public sealed class PrototypeBootstrap : MonoBehaviour
             prototype.transform,
             carPaint);
         raceManager.Initialize(controller, 5);
+        PrototypeMenu menu = raceObject.AddComponent<PrototypeMenu>();
+        menu.Initialize(raceManager);
 
         SetupCamera(car.transform);
         SetupLighting();

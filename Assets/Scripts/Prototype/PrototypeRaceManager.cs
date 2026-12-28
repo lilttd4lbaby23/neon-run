@@ -6,7 +6,12 @@ public sealed class PrototypeRaceManager : MonoBehaviour
     private int nextCheckpoint;
     private float elapsedTime;
     private bool finished;
+    private bool raceActive;
+    private bool racePaused;
     private ArcadeCarController playerCar;
+
+    public bool IsRaceActive => raceActive;
+    public bool IsRacePaused => racePaused;
 
     public void Initialize(ArcadeCarController car, int totalCheckpoints)
     {
@@ -14,9 +19,52 @@ public sealed class PrototypeRaceManager : MonoBehaviour
         checkpointCount = Mathf.Max(1, totalCheckpoints);
     }
 
+    public void StartRace()
+    {
+        if (raceActive)
+        {
+            SetPaused(false);
+            return;
+        }
+
+        elapsedTime = 0f;
+        nextCheckpoint = 0;
+        finished = false;
+        raceActive = true;
+        racePaused = false;
+        if (playerCar != null)
+        {
+            playerCar.enabled = true;
+        }
+    }
+
+    public void SetPaused(bool isPaused)
+    {
+        if (!raceActive)
+        {
+            return;
+        }
+
+        racePaused = isPaused;
+        if (playerCar != null)
+        {
+            playerCar.enabled = !isPaused;
+        }
+    }
+
+    public void StopRace()
+    {
+        raceActive = false;
+        racePaused = false;
+        if (playerCar != null)
+        {
+            playerCar.enabled = false;
+        }
+    }
+
     private void Update()
     {
-        if (!finished)
+        if (raceActive && !racePaused && !finished)
         {
             elapsedTime += Time.deltaTime;
         }
@@ -24,7 +72,7 @@ public sealed class PrototypeRaceManager : MonoBehaviour
 
     public void RegisterCheckpoint(int order)
     {
-        if (finished || order != nextCheckpoint)
+        if (!raceActive || racePaused || finished || order != nextCheckpoint)
         {
             return;
         }
@@ -38,6 +86,11 @@ public sealed class PrototypeRaceManager : MonoBehaviour
 
     private void OnGUI()
     {
+        if (!raceActive || racePaused)
+        {
+            return;
+        }
+
         const int panelWidth = 340;
         const int panelHeight = 126;
         GUI.Box(new Rect(20, 20, panelWidth, panelHeight), "NEON RUN  |  PROTOTYPE");

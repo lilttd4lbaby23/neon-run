@@ -6,24 +6,31 @@ street-racing genre, while using its own setting, cars, characters, and events.
 
 ## Current status
 
-The repository is at the foundation stage. It contains the initial game brief
-and a no-assets playable driving/race-course prototype. The prototype uses
-Unity primitives as placeholders; it is not the finished game.
+The repository is at the foundation stage. It contains the initial game brief,
+a generated driving/race-course prototype, title/settings/pause flow, and
+Android TV setup/build commands. All in-game visuals remain primitive
+placeholders; this is not the finished game.
 
 ## Open and play the prototype
 
 1. Install Unity **2022.3 LTS** with Android Build Support (SDK, NDK, and
    OpenJDK modules).
 2. Open this repository as a Unity project.
-3. In the Unity menu, choose **Neon Run → Create Prototype Scene**.
-4. Press Play. Use WASD or the arrow keys to steer and accelerate, Space or
-   a gamepad shoulder button to slide, and Left Shift or a gamepad face button
-   to use boost.
+3. Choose **Neon Run → Setup Android TV Project**. This creates the prototype
+   scene, adds it to Build Settings, and applies the Android TV player defaults.
+4. Press Play. Navigate the title/settings menus with a D-pad or arrow keys;
+   confirm with A/Enter and use Back/Escape to pause. In the race, use WASD or
+   arrow keys to steer and accelerate, Space or a gamepad shoulder button to
+   slide, and Left Shift or a gamepad face button to boost.
+5. To build, choose **Neon Run → Build Android TV APK** for sideloading or
+   **Build Android TV App Bundle** for a Play Console candidate. Unity Android
+   Build Support and a configured SDK/NDK/JDK are required. Configure a
+   release keystore privately in Unity before publishing an app bundle.
 
 The prototype creates a compact loop, a placeholder car, checkpoints, and a
 chase camera at runtime. It uses Unity's built-in input manager so it does not
-need third-party packages. Android TV controller mappings vary by device; the
-input actions and TV navigation will be made configurable as the project grows.
+need third-party packages. Android TV controller mappings vary by device;
+verify navigation and button mappings on target hardware.
 
 ## Android TV direction
 
