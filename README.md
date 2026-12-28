@@ -1,2 +1,37 @@
-# neon-run
-Original arcade street-racing game for Unity and Android TV
+# Neon Run
+
+Neon Run is an original arcade street-racing game concept for Unity, designed
+for Android TV and controller-first play. It takes inspiration from the broad
+street-racing genre, while using its own setting, cars, characters, and events.
+
+## Current status
+
+The repository is at the foundation stage. It contains the initial game brief
+and a no-assets playable driving/race-course prototype. The prototype uses
+Unity primitives as placeholders; it is not the finished game.
+
+## Open and play the prototype
+
+1. Install Unity **2022.3 LTS** with Android Build Support (SDK, NDK, and
+   OpenJDK modules).
+2. Open this repository as a Unity project.
+3. In the Unity menu, choose **Neon Run → Create Prototype Scene**.
+4. Press Play. Use WASD or the arrow keys to steer and accelerate, Space or
+   a gamepad shoulder button to slide, and Left Shift or a gamepad face button
+   to use boost.
+
+The prototype creates a compact loop, a placeholder car, checkpoints, and a
+chase camera at runtime. It uses Unity's built-in input manager so it does not
+need third-party packages. Android TV controller mappings vary by device; the
+input actions and TV navigation will be made configurable as the project grows.
+
+## Android TV direction
+
+The target is landscape Android TV with a gamepad as the primary input and a
+remote control as a usable fallback for menus. The project will favor URP,
+scalable quality settings, readable high-contrast UI, and bounded physics and
+draw-call budgets over desktop-only effects. Device certification and
+performance targets must be verified on actual TV hardware before release.
+
+See [the game brief](Docs/GAME_DESIGN.md) for the initial concept, scope, and
+development milestones and the [Android TV release checklist](Docs/ANDROID_TV.md).
