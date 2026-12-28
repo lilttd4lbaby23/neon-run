@@ -14,6 +14,7 @@ public static class NeonRunProjectSetup
     {
         ConfigurePlayerSettings();
         PrototypeSceneCreator.CreatePrototypeScene();
+        EnsureRuntimeMaterial();
         AssetDatabase.Refresh();
 
         if (!File.Exists(PrototypeScenePath))
@@ -48,6 +49,31 @@ public static class NeonRunProjectSetup
         Debug.Log(
             $"Configured Android ID {ApplicationId}, landscape orientation, " +
             "Android API 26 minimum, ARM64, and IL2CPP.");
+    }
+
+    private static void EnsureRuntimeMaterial()
+    {
+        const string materialPath = "Assets/Resources/Materials/NeonRunStandard.mat";
+        if (AssetDatabase.LoadAssetAtPath<Material>(materialPath) != null)
+        {
+            return;
+        }
+
+        Shader standardShader = Shader.Find("Standard");
+        if (standardShader == null)
+        {
+            throw new BuildFailedException(
+                "Unity's Standard shader is unavailable; cannot create runtime materials.");
+        }
+
+        if (!AssetDatabase.IsValidFolder("Assets/Resources/Materials"))
+        {
+            AssetDatabase.CreateFolder("Assets/Resources", "Materials");
+        }
+
+        Material material = new Material(standardShader);
+        AssetDatabase.CreateAsset(material, materialPath);
+        AssetDatabase.SaveAssets();
     }
 
     [MenuItem("Neon Run/Build Android TV APK")]

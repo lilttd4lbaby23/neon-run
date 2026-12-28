@@ -9,8 +9,10 @@ street-racing genre, while using its own setting, cars, characters, and events.
 The repository contains a playable vertical-slice prototype: a generated
 course, arcade driving, a moving rival, three multi-lap events, controller-first
 menus, a garage with persistent upgrades and paint, local career progress, and
-Android TV setup/build commands. All in-game visuals remain primitive
-placeholders; this is not a finished commercial game.
+Android TV setup/build commands. It now includes original generated loop/effect
+audio and tiled scene textures, with low-poly vehicles and city props assembled
+at runtime. These are prototype assets, not final production art or a finished
+commercial game.
 
 ## Open and play the prototype
 
@@ -30,10 +32,11 @@ placeholders; this is not a finished commercial game.
    Build Support and a configured SDK/NDK/JDK are required. Configure a
    release keystore privately in Unity before publishing an app bundle.
 
-The prototype creates a compact loop, a placeholder car, checkpoints, and a
-chase camera at runtime. It uses Unity's built-in input manager so it does not
-need third-party packages. Android TV controller mappings vary by device;
-verify navigation and button mappings on target hardware.
+Procedural audio and texture assets can be regenerated with
+`python Tools/generate_audio_assets.py` and
+`python Tools/generate_visual_assets.py`. The prototype uses Unity's built-in
+input manager and no third-party packages. Android TV controller mappings vary
+by device; verify navigation and button mappings on target hardware.
 
 ## Android TV direction
 

@@ -49,11 +49,12 @@ placeholder car.
 
 The repository now implements a playable vertical-slice prototype: one
 generated course, an AI rival, three one-to-three-lap events, event unlocks,
-credit rewards, local best times, car paint and three upgrade tracks. The
-prototype still uses primitive placeholder visuals and immediate-mode UI.
-Production-quality content, realistic final art, broader event variety, and
-testing on target hardware remain future work; the prototype is not a
-substitute for those steps.
+credit rewards, local best times, car paint and three upgrade tracks. The scene
+uses procedural low-poly vehicle/city construction, generated tile textures,
+and synthesized audio loops/effects with immediate-mode UI. These are original
+prototype assets, not realistic final art or a finished sound mix.
+Production-quality content, broader event variety, and testing on target
+hardware remain future work; the prototype is not a substitute for those steps.
 
 ## Prototype rules
 

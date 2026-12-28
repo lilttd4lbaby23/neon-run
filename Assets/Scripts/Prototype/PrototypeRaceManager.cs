@@ -76,7 +76,14 @@ public sealed class PrototypeRaceManager : MonoBehaviour
 
         if (playerCar != null)
         {
-            playerCar.enabled = !isPaused;
+            if (isPaused)
+            {
+                playerCar.PauseVehicle();
+            }
+            else
+            {
+                playerCar.ResumeVehicle();
+            }
         }
     }
 
@@ -91,7 +98,7 @@ public sealed class PrototypeRaceManager : MonoBehaviour
 
         if (playerCar != null)
         {
-            playerCar.enabled = false;
+            playerCar.ParkVehicle();
         }
     }
 
@@ -121,6 +128,11 @@ public sealed class PrototypeRaceManager : MonoBehaviour
             else
             {
                 finished = true;
+                if (playerCar != null)
+                {
+                    playerCar.ParkVehicle();
+                }
+
                 if (rival != null)
                 {
                     rival.SetRacing(false);

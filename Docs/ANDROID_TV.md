@@ -38,6 +38,8 @@ editor setup nor a device build has been executed or verified here.
 - [ ] Keep focus visible in every menu and support Android Back/Escape.
 - [ ] Test analog sticks, D-pad, face buttons, triggers, controller reconnect,
   and multiple common controller layouts.
+- [ ] Check engine, boost, skid, and music levels on speakers and headphones;
+  verify loops, mixing, and volume controls during pause and resume.
 - [ ] Keep gameplay independent of touch and avoid UI clipped by overscan or
   unusual TV aspect ratios.
 - [ ] Verify HUD legibility from normal viewing distance and test safe areas.
@@ -54,3 +56,6 @@ editor setup nor a device build has been executed or verified here.
 
 The current repository has not yet completed these steps. The prototype is
 intended to establish gameplay iteration before device-specific optimization.
+Original procedural WAVs and texture sources can be regenerated with the
+Python standard-library scripts in `Tools/`; Unity imports the generated files
+from `Assets/Resources` without additional packages.

@@ -21,6 +21,8 @@ public sealed class ArcadeCarController : MonoBehaviour
     private float boost;
     private bool handbrake;
     private bool boostHeld;
+    private Vector3 savedVelocity;
+    private Vector3 savedAngularVelocity;
 
     public void SetUpgradeLevels(int engineLevel, int handlingLevel, int boostLevel)
     {
@@ -39,6 +41,7 @@ public sealed class ArcadeCarController : MonoBehaviour
 
     public void ResetForRace(Vector3 position, Quaternion rotation)
     {
+        body.isKinematic = false;
         body.position = position;
         body.rotation = rotation;
         body.velocity = Vector3.zero;
@@ -48,8 +51,34 @@ public sealed class ArcadeCarController : MonoBehaviour
         throttle = 0f;
     }
 
+    public void PauseVehicle()
+    {
+        savedVelocity = body.velocity;
+        savedAngularVelocity = body.angularVelocity;
+        body.isKinematic = true;
+        enabled = false;
+    }
+
+    public void ResumeVehicle()
+    {
+        body.isKinematic = false;
+        body.velocity = savedVelocity;
+        body.angularVelocity = savedAngularVelocity;
+        enabled = true;
+    }
+
+    public void ParkVehicle()
+    {
+        body.velocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+        body.isKinematic = true;
+        enabled = false;
+    }
+
     public float SpeedKph => body == null ? 0f : body.velocity.magnitude * 3.6f;
     public float BoostNormalized => boostCapacity <= 0f ? 0f : boost / boostCapacity;
+    public bool IsHandbraking => handbrake;
+    public bool IsBoosting => boostHeld && throttle > 0f && boost > 0f;
 
     private void Awake()
     {
